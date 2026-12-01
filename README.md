@@ -31,8 +31,8 @@ docker compose version
 Clone the repository, or use **Code → Download ZIP** and extract it. Open a terminal in the project folder, which contains compose.yaml.
 
 ```sh
-git -c core.autocrlf=false clone https://github.com/ishudohare/forma-calculator.git
-cd forma-calculator
+git -c core.autocrlf=false clone https://github.com/ishudohare/forma-calculator-sezzle.git
+cd forma-calculator-sezzle
 ```
 
 ZIP download does not require Git.
