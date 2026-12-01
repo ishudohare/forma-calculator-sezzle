@@ -2,6 +2,8 @@
 
 A compact React + Go calculator with Standard/Scientific modes, four themes, keyboard input, and local history.
 
+![Forma calculator in dark theme showing 6 × 7 = 42 and recent calculation history](assets/forma-calculator.jpg)
+
 ## Quick start
 
 **Prerequisite:** Docker with Compose installed and running, supporting `docker compose up --wait`. The tested versions are listed under tooling below. The app builds and tests inside Docker.
