@@ -94,7 +94,7 @@ The dashboard is exported to work/coverage/index.html; source coverage remains i
 ### Calculation request flow
 
 ```mermaid
-%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"17px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Helvetica, Arial, sans-serif","fontSize":"16px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1","textColor":"#243247","primaryTextColor":"#243247","secondaryTextColor":"#243247","tertiaryTextColor":"#243247","titleColor":"#243247"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16},"fontFamily":"Helvetica, Arial, sans-serif","fontSize":16}}%%
 flowchart TB
  User(["👤 User"])
  Screen("<b>React interface</b><br/>Calculator.tsx + useCalculator")
@@ -123,10 +123,10 @@ Solid arrows show the request; dashed arrows show the response. React displays t
 ### Detailed calculator request flow
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Helvetica, Arial, sans-serif","fontSize":"16px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1","textColor":"#243247","primaryTextColor":"#243247","secondaryTextColor":"#243247","tertiaryTextColor":"#243247","titleColor":"#243247"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16},"fontFamily":"Helvetica, Arial, sans-serif","fontSize":16}}%%
 flowchart TB
  Person(["👤 User"])
- subgraph Browser["BROWSER · REACT"]
+ subgraph Browser["React browser"]
   UI("<b>Calculator.tsx</b><br/>Keypad + result/error display")
   State("<b>useCalculator</b><br/>Input + request lifecycle")
   Client("<b>api.ts · calculate()</b><br/>POST /api/calculate")
@@ -139,7 +139,7 @@ flowchart TB
   State -->|"saveHistory"| Storage
   Storage -.->|"readHistory on startup"| State
  end
- subgraph Backend["ONE GO SERVER · DOCKER"]
+ subgraph Backend["Go server (Docker)"]
   Files("<b>Static-file handler</b><br/>Built React + test reports")
   HTTP("<b>httpapi.calculate</b><br/>Validate JSON + operands")
   Math("<b>calculator.Calculate</b><br/>Arithmetic + domain checks")
@@ -176,10 +176,10 @@ classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:1
 <summary><strong>↔️ Detailed calculator request flow — horizontal view · click to expand</strong></summary>
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Helvetica, Arial, sans-serif","fontSize":"16px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1","textColor":"#243247","primaryTextColor":"#243247","secondaryTextColor":"#243247","tertiaryTextColor":"#243247","titleColor":"#243247"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16},"fontFamily":"Helvetica, Arial, sans-serif","fontSize":16}}%%
 flowchart LR
  Person(["👤 User"])
- subgraph Browser["BROWSER · REACT"]
+ subgraph Browser["React browser"]
   UI("<b>Calculator.tsx</b><br/>Keypad + result/error display")
   State("<b>useCalculator</b><br/>Input + request lifecycle")
   Client("<b>api.ts</b><br/>calculate()")
@@ -192,7 +192,7 @@ flowchart LR
   State -->|"saveHistory"| Storage
   Storage -.->|"readHistory on startup"| State
  end
- subgraph Backend["ONE GO SERVER · DOCKER"]
+ subgraph Backend["Go server (Docker)"]
   HTTP("<b>httpapi.calculate</b><br/>POST /api/calculate<br/>Validate JSON + operands")
   Math("<b>calculator.Calculate</b><br/>Arithmetic + domain checks")
   Files("<b>Static-file handler</b><br/>Built React + test reports")
@@ -280,15 +280,15 @@ Responses use JSON: **200** for success; **400** for invalid input or mathematic
 | Running app    | One Go server and the reviewer's browser | Go serves built frontend files and the JSON API. React executes in the browser.                                              |
 
 ```mermaid
-%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"17px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"basis","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Helvetica, Arial, sans-serif","fontSize":"16px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1","textColor":"#243247","primaryTextColor":"#243247","secondaryTextColor":"#243247","tertiaryTextColor":"#243247","titleColor":"#243247"},"flowchart":{"curve":"basis","nodeSpacing":30,"rankSpacing":48,"padding":16},"fontFamily":"Helvetica, Arial, sans-serif","fontSize":16}}%%
 flowchart TB
- subgraph Sources["BUILD STAGES & REVIEWER"]
+ subgraph Sources["Build stages and reviewer"]
   direction TB
   Frontend("<b>React build</b><br/>Node · npm · tests · Vite")
   Backend("<b>Go build</b><br/>gofmt · vet · tests · compiler")
   Person(["👤 Reviewer<br/>Browser"])
  end
- subgraph Container["FINAL DOCKER CONTAINER"]
+ subgraph Container["Docker runtime"]
   Files("<b>Static assets</b><br/>HTML · CSS · JavaScript<br/>Test dashboard + coverage")
   Server("<b>Go executable</b><br/>One HTTP server")
   API("<b>API handler</b><br/>Validation + calculation")
