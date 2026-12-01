@@ -2,6 +2,8 @@
 
 A compact React + Go calculator with Standard/Scientific modes, four themes, keyboard input, and local history.
 
+## Preview
+
 ![Forma calculator in dark theme showing 6 × 7 = 42 and recent calculation history](assets/forma-calculator.jpg)
 
 ## Quick start
