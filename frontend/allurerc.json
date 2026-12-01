@@ -1,0 +1,13 @@
+{
+  "name": "Forma · Go and React tests",
+  "output": "/out/reports",
+  "resultsDir": ["test-results", "/backend-results"],
+  "plugins": {
+    "awesome": {
+      "options": {
+        "singleFile": true,
+        "reportLanguage": "en"
+      }
+    }
+  }
+}
