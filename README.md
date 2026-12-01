@@ -7,7 +7,7 @@ A compact React + Go calculator with Standard/Scientific modes, four themes, key
 **Prerequisite:** Docker with Compose installed and running, supporting `docker compose up --wait`. The tested versions are listed under tooling below. The app builds and tests inside Docker.
 
 <details>
-<summary>Install Docker if needed</summary>
+<summary><strong>🐳 Install Docker — prerequisites and version checks · click to expand</strong></summary>
 
 Windows with WinGet:
 
@@ -60,7 +60,7 @@ docker compose down
 The first build needs internet and takes longer; later builds reuse cached layers. If startup fails, check Docker Desktop is running, port 3000 is free, and inspect `docker compose logs`.
 
 <details>
-<summary>Visual test results and coverage</summary>
+<summary><strong>🧪 Test dashboard and coverage reports · click to expand</strong></summary>
 
 Every image build runs frontend formatting/lint/type checks, frontend tests with coverage, Go formatting/vet/tests with coverage, and production compilation.
 
@@ -94,8 +94,8 @@ The dashboard is exported to work/coverage/index.html; source coverage remains i
 ### Calculation request flow
 
 ```mermaid
-%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
-flowchart LR
+%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"17px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+flowchart TB
  User(["👤 User"])
  Screen("<b>React interface</b><br/>Calculator.tsx + useCalculator")
  Client("<b>API client</b><br/>api.ts · calculate()")
@@ -120,54 +120,7 @@ classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:1
 
 Solid arrows show the request; dashed arrows show the response. React displays the result or inline error and saves successful calculations to history. The health endpoint is for startup/manual checks; the calculator UI does not call it.
 
-### Detailed request flow
-
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
-flowchart LR
- Person(["👤 User"])
- subgraph Browser["BROWSER · REACT"]
-  UI("<b>Calculator.tsx</b><br/>Keypad + result/error display")
-  State("<b>useCalculator</b><br/>Input + request lifecycle")
-  Client("<b>api.ts</b><br/>calculate()")
-  History("<b>History.tsx</b><br/>Display + reuse results")
-  Storage[("<b>localStorage</b><br/>model.ts · latest 20")]
-  UI -->|"input"| State
-  State -->|"operation + operands + angleUnit"| Client
-  State -->|"successful entries"| History
-  History -.->|"reuse result"| State
-  State -->|"saveHistory"| Storage
-  Storage -.->|"readHistory on startup"| State
- end
- subgraph Backend["ONE GO SERVER · DOCKER"]
-  HTTP("<b>httpapi.calculate</b><br/>POST /api/calculate<br/>Validate JSON + operands")
-  Math("<b>calculator.Calculate</b><br/>Arithmetic + domain checks")
-  Files("<b>Static-file handler</b><br/>Built React + test reports")
-  HTTP -->|"validated request"| Math
-  Math -.->|"number or InputError"| HTTP
- end
- Person -->|"click or keyboard"| UI
- Person -->|"GET / + assets"| Files
- Files -.->|"HTML · CSS · JavaScript"| UI
- Client -->|"POST · JSON request"| HTTP
- HTTP -.->|"200 result / 400, 405, 415 error"| Client
- Client -.->|"result or error"| State
- State -.->|"render feedback"| UI
- class Person actor
- class UI,State,Client,History react
- class HTTP,Math,Files go
- class Storage store
- style Browser fill:#f8faff,stroke:#c7d2fe,stroke-width:1.5px
- style Backend fill:#f0fdf8,stroke:#83bca9,stroke-width:1.5px
- classDef react fill:#eef2ff,stroke:#818cf8,color:#312e81,stroke-width:1.5px,rx:10,ry:10
-classDef go fill:#ecfdf5,stroke:#34a38a,color:#064e3b,stroke-width:1.5px,rx:10,ry:10
-classDef store fill:#fff7ed,stroke:#e4a459,color:#7c3f13,stroke-width:1.5px
-classDef actor fill:#f5f3ff,stroke:#a78bfa,color:#4c1d95,stroke-width:1.5px
-classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:10,ry:10
-```
-
-<details>
-<summary>Vertical version — retained for comparison</summary>
+### Detailed calculator request flow
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
@@ -216,6 +169,55 @@ classDef go fill:#ecfdf5,stroke:#34a38a,color:#064e3b,stroke-width:1.5px,rx:10,r
 classDef store fill:#fff7ed,stroke:#e4a459,color:#7c3f13,stroke-width:1.5px
 classDef actor fill:#f5f3ff,stroke:#a78bfa,color:#4c1d95,stroke-width:1.5px
 classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:10,ry:10
+
+```
+
+<details>
+<summary><strong>↔️ Detailed calculator request flow — horizontal view · click to expand</strong></summary>
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+flowchart LR
+ Person(["👤 User"])
+ subgraph Browser["BROWSER · REACT"]
+  UI("<b>Calculator.tsx</b><br/>Keypad + result/error display")
+  State("<b>useCalculator</b><br/>Input + request lifecycle")
+  Client("<b>api.ts</b><br/>calculate()")
+  History("<b>History.tsx</b><br/>Display + reuse results")
+  Storage[("<b>localStorage</b><br/>model.ts · latest 20")]
+  UI -->|"input"| State
+  State -->|"operation + operands + angleUnit"| Client
+  State -->|"successful entries"| History
+  History -.->|"reuse result"| State
+  State -->|"saveHistory"| Storage
+  Storage -.->|"readHistory on startup"| State
+ end
+ subgraph Backend["ONE GO SERVER · DOCKER"]
+  HTTP("<b>httpapi.calculate</b><br/>POST /api/calculate<br/>Validate JSON + operands")
+  Math("<b>calculator.Calculate</b><br/>Arithmetic + domain checks")
+  Files("<b>Static-file handler</b><br/>Built React + test reports")
+  HTTP -->|"validated request"| Math
+  Math -.->|"number or InputError"| HTTP
+ end
+ Person -->|"click or keyboard"| UI
+ Person -->|"GET / + assets"| Files
+ Files -.->|"HTML · CSS · JavaScript"| UI
+ Client -->|"POST · JSON request"| HTTP
+ HTTP -.->|"200 result / 400, 405, 415 error"| Client
+ Client -.->|"result or error"| State
+ State -.->|"render feedback"| UI
+ class Person actor
+ class UI,State,Client,History react
+ class HTTP,Math,Files go
+ class Storage store
+ style Browser fill:#f8faff,stroke:#c7d2fe,stroke-width:1.5px
+ style Backend fill:#f0fdf8,stroke:#83bca9,stroke-width:1.5px
+ classDef react fill:#eef2ff,stroke:#818cf8,color:#312e81,stroke-width:1.5px,rx:10,ry:10
+classDef go fill:#ecfdf5,stroke:#34a38a,color:#064e3b,stroke-width:1.5px,rx:10,ry:10
+classDef store fill:#fff7ed,stroke:#e4a459,color:#7c3f13,stroke-width:1.5px
+classDef actor fill:#f5f3ff,stroke:#a78bfa,color:#4c1d95,stroke-width:1.5px
+classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:10,ry:10
+
 ```
 
 </details>
@@ -223,7 +225,7 @@ classDef error fill:#fff1f2,stroke:#e999a6,color:#881337,stroke-width:1.5px,rx:1
 Successful calculations update the display and bounded local history. Validation/network failures preserve the input for correction and do not enter history. Clear cancels an in-flight request, so a late response cannot overwrite new input.
 
 <details>
-<summary>API examples and response details</summary>
+<summary><strong>🔌 API examples, operations and response codes · click to expand</strong></summary>
 
 ### Try the endpoints
 
@@ -238,7 +240,7 @@ curl -X POST http://localhost:3000/api/calculate \
 ```
 
 <details>
-<summary>PowerShell equivalent</summary>
+<summary><strong>🪟 PowerShell API commands · click to expand</strong></summary>
 
 ```powershell
 Invoke-RestMethod -Uri http://localhost:3000/api/health
@@ -278,8 +280,8 @@ Responses use JSON: **200** for success; **400** for invalid input or mathematic
 | Running app    | One Go server and the reviewer's browser | Go serves built frontend files and the JSON API. React executes in the browser.                                              |
 
 ```mermaid
-%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"basis","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
-flowchart LR
+%%{init: {"theme":"base","layout":"dagre","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"17px","lineColor":"#64748b","edgeLabelBackground":"#ffffff","clusterBkg":"#f8fafc","clusterBorder":"#cbd5e1"},"flowchart":{"curve":"basis","nodeSpacing":30,"rankSpacing":48,"padding":16}}}%%
+flowchart TB
  subgraph Sources["BUILD STAGES & REVIEWER"]
   direction TB
   Frontend("<b>React build</b><br/>Node · npm · tests · Vite")
@@ -333,7 +335,7 @@ Build tools and test dependencies stay in the temporary build stages. The final 
 - **Defensive boundaries:** the API checks operation names, operand counts, finite values, JSON shape, body size, and mathematical domains. The UI preserves input when a request fails.
 
 <details>
-<summary>Tooling versions and rationale</summary>
+<summary><strong>🧰 Tool versions and why they were chosen · click to expand</strong></summary>
 
 ### Tools and versions
 
